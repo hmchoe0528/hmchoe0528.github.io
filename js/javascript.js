@@ -1,5 +1,5 @@
 var versionUpdate='2.2.1';
-// 2.0.0 
+// 2.0.0
 // 2.0.1 with copy-right
 // 2.1.0 with selected pubs and projs.
 // 2.2.0 with calendar
@@ -181,7 +181,7 @@ function updateAge(){
 }
 
 $(document).ready(function()
-{	
+{
 	update_lang();
 
 	loadMenubar();
@@ -190,12 +190,12 @@ $(document).ready(function()
 
 
 
-	applyClickEvent(); 
+	applyClickEvent();
 
 	mobile();
 	heightNavigation();
 	resizeHeightNavigation();
-	
+
 	$(window).on('scroll', function(){
 		scrollSpy();
     });
@@ -235,7 +235,7 @@ function show_lang(that,language){
 			$(that).find('.'+langs[l]).each(function(){$(this).hide()});
 		}
 	};
-	
+
 }
 
 function date_mmmddyy(date)
@@ -250,7 +250,7 @@ function lastUpdated(){
 		if(0 != (d1=Date.parse(document.lastModified))) {
 			s = "" + date_mmmddyy(new Date(d1));
 		}
-	  
+
 		$('.update-time').text('Last updated on ' + s);
 	}
 	if($('.current-version').length){
@@ -261,7 +261,7 @@ function lastUpdated(){
 
 function applyClickEvent()
 {
-	
+
 	//Seemore in the header
 	$('._see-more').on('click', function(e){
 		e.preventDefault();
@@ -310,7 +310,7 @@ function applyClickEvent()
 		} else {
 			prevActiveSection=activeSection;
 		}
-		
+
 		$('html, body').stop().animate({
 			scrollTop: $('._track[id="' + prevActiveSection +'"]').offset().top
 		}, 600);
@@ -347,7 +347,7 @@ function updateTmpActiveSection(){
 			tmpActiveSection=$(this).attr('id');
 	});
 }
-function scrollSpy() 
+function scrollSpy()
 {
 	updateTmpActiveSection();
 	if((activeSection !== tmpActiveSection) && (tmpActiveSection !== 'header') && (tmpActiveSection !== 'footer')){
@@ -366,7 +366,7 @@ function scrollSpy()
 		$("._nav-bar").addClass('_nav-bar-collapse');
 		$("._nav-bar").removeClass('_nav-bar-fix');
 		$("._nav-bar").removeClass('_nav-bar-collapse2');
-	
+
 	} else if($(window).scrollTop() + 15 + $('._nav-bar').height() - 10 > $(document).height() - $('footer').height()) {
 		$("._nav-bar").addClass('_nav-bar-collapse2');
 		$("._nav-bar").removeClass('_nav-bar-fix');
